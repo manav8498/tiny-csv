@@ -1,0 +1,11 @@
+{
+  "name": "tiny-csv",
+  "version": "0.1.0",
+  "description": "A small zero-dependency CSV parser and writer for Node.js",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node test/parse.test.mjs"
+  },
+  "license": "Apache-2.0"
+}
