@@ -1,10 +1,24 @@
 import { parse, stringify } from '../src/index.js';
 import assert from 'node:assert/strict';
 
-const rows = parse('a,b\n1,2\n3,4');
-assert.deepEqual(rows, [['a','b'], ['1','2'], ['3','4']]);
+// Default (comma)
+assert.deepEqual(parse('a,b\n1,2\n3,4'), [['a','b'], ['1','2'], ['3','4']]);
+console.log('✓ default comma delimiter');
 
-const csv = stringify([['x','y'], ['1','2']]);
-assert.equal(csv, 'x,y\n1,2\n');
+// Custom delimiter — semicolon
+assert.deepEqual(
+  parse('a;b\n1;2', { delimiter: ';' }),
+  [['a','b'], ['1','2']]
+);
+console.log('✓ semicolon delimiter');
 
-console.log('✓ parse + stringify');
+// Custom delimiter — tab
+assert.deepEqual(
+  parse('a\tb\n1\t2', { delimiter: '\t' }),
+  [['a','b'], ['1','2']]
+);
+console.log('✓ tab delimiter');
+
+// stringify also respects delimiter
+assert.equal(stringify([['x','y'], ['1','2']], { delimiter: ';' }), 'x;y\n1;2\n');
+console.log('✓ stringify with custom delimiter');
