@@ -18,6 +18,9 @@ import { parse, stringify } from 'tiny-csv';
 const rows = parse('a,b,c\n1,2,3\n4,5,6');
 // → [['a','b','c'], ['1','2','3'], ['4','5','6']]
 
+const semicolonRows = parse('a;b;c\n1;2;3', { delimiter: ';' });
+// → [['a','b','c'], ['1','2','3']]
+
 const csv = stringify([['name','age'], ['ada',36], ['linus',54]]);
 // → 'name,age\nada,36\nlinus,54\n'
 ```
